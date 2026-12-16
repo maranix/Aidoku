@@ -239,12 +239,6 @@ private final class YearInReviewPageController: UIPageViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
 
-        let usesVerticalBar: Bool
-        if #available(iOS 27.1, *) {
-            usesVerticalBar = traitCollection.verticalBarEdge != .unspecified
-        } else {
-            usesVerticalBar = false
-        }
         Task { @MainActor [weak self] in
             guard let self, !self.view.bounds.isEmpty else { return }
             var frame = CGRect(
@@ -253,10 +247,7 @@ private final class YearInReviewPageController: UIPageViewController {
                 width: self.view.bounds.width,
                 height: YearInReviewHeader.height
             )
-            if usesVerticalBar {
-                // on iphone duo add extra space at the top since there's no status bar safe area
-                frame.origin.y += 24
-            } else if let navigationBar = self.navigationController?.navigationBar, !navigationBar.isHidden {
+            if let navigationBar = self.navigationController?.navigationBar, !navigationBar.isHidden {
                 // find anchor location (center of title area in navbar)
                 let barFrame = navigationBar.convert(navigationBar.bounds, to: self.view)
                 let visibleFrame = barFrame.intersection(self.view.bounds)
